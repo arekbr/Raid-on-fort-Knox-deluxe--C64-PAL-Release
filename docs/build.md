@@ -45,7 +45,7 @@ make verify
 
 The route tests hold the guard timer while collecting and delivering every bar at each difficulty, including all four mazes with seven guards. The screen tests check the title sequence and compare the credits bitmap with the expected glyphs. A separate collision test puts a moving guard next to the player and checks life loss, Game Over and restart. The Python CPU runs in flat memory with hardware waits intercepted.
 
-The drive test uses the VICE binary monitor on localhost. It waits for the interactive title, presses Fire and checks that the player moves down from the shaft. It runs on a temporary disk copy. Use `X64SC` to point to a different emulator executable. With a graphical build on a headless Linux machine, run the following commands.
+The drive test uses the VICE binary monitor on localhost. It waits for the interactive title, checks the sky colors in every frame until the screen changes, presses Fire and checks that the player moves down from the shaft. It runs on a temporary disk copy. Use `X64SC` to point to a different emulator executable. With a graphical build on a headless Linux machine, run the following commands.
 
 ```sh
 xvfb-run -a make smoke

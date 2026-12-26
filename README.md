@@ -5,8 +5,8 @@ A one-player maze game for the **PAL Commodore 64**, based on *Raid on Fort Knox
 [**Download the D64**](release/raid-on-fort-knox-deluxe.d64?raw=1) · [Player guide](release/PLAY.txt) · [SHA-256](release/SHA256SUMS) · [Build guide](docs/build.md)
 
 <p>
-  <img src="docs/title.png" width="49%" alt="Searchlights sweep the walls of Fort Knox on the title screen">
-  <img src="docs/game.png" width="49%" alt="A player carrying gold dodges four guards in the red brick maze">
+  <img src="docs/title.png" width="49%" alt="Fort Knox at night in the beams of searchlights on the title screen">
+  <img src="docs/game.png" width="49%" alt="A player carrying gold dodges four guards in the red stone maze">
 </p>
 
 ## Play

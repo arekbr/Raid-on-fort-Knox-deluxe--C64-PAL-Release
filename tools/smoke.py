@@ -50,7 +50,11 @@ class Monitor:
                 return data
 
     def breakpoint(self, address):
-        self.command(0x12, struct.pack("<HHBBBB", address, address, 1, 1, 4, 0))
+        data = self.command(0x12, struct.pack("<HHBBBB", address, address, 1, 1, 4, 0))
+        return int.from_bytes(data[:4], "little")
+
+    def clear(self, number):
+        self.command(0x13, struct.pack("<I", number))
 
     def advance(self):
         self.stopped = False
@@ -139,7 +143,7 @@ def play(monitor):
     saved = read_prg(PROGRAM)
     offset = render - 0x0801
     monitor.joystick()
-    monitor.breakpoint(render)
+    rendering = monitor.breakpoint(render)
 
     def state(name, size=1):
         return int.from_bytes(monitor.read(symbols["." + name], size), "little")
@@ -156,6 +160,22 @@ def play(monitor):
             break
     else:
         raise RuntimeError("No interactive title screen")
+
+    # The bottom interrupt follows the four color splits in the title sky.
+    # A late split interrupt drops them all and turns the sky black.
+    monitor.clear(rendering)
+    bottom = monitor.breakpoint(symbols[".irq_bot"])
+    monitor.advance()
+    frames = 0
+    while state("title_on") == 1 and frames < 600:
+        monitor.advance()
+        if state("title_on") == 1 and state("tb_i") != state("tb_n"):
+            raise RuntimeError(f"The title sky lost its colors after {frames} frames")
+        frames += 1
+    if frames < 450:
+        raise RuntimeError("The title screen ended too early")
+    monitor.clear(bottom)
+    monitor.breakpoint(render)
 
     monitor.joystick(FIRE)
     for _ in range(300):
@@ -174,7 +194,7 @@ def play(monitor):
     for _ in range(60):
         monitor.advance()
         if state("pp", 2) == start + 22:
-            print("Passed disk boot, interactive title, Fire and downward movement.")
+            print("Passed disk boot, title colors, Fire and downward movement.")
             return
     raise RuntimeError("No movement down from the shaft")
 

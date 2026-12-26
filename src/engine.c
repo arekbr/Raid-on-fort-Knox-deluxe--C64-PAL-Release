@@ -696,14 +696,13 @@ __noinline void wait_frame(void)
 	}
 }
 
-// Flip the index between the two groups of eight sprites. An IRQ must see the
-// old group or the entire new one.
+// Flip the index between the two groups of eight sprites. A single store does
+// it, so an IRQ sees the old group or the entire new one. Keep interrupts on:
+// masking them here delays the color splits in the title sky past their line.
 __noinline void spr_publish(void)
 {
 	__asm volatile
 	{
-		php
-		sei
 		lda pub_pending
 		beq .ok
 		inc lost_pub
@@ -714,7 +713,6 @@ __noinline void spr_publish(void)
 		sta front
 		lda #1
 		sta pub_pending
-		plp
 	}
 }
 
