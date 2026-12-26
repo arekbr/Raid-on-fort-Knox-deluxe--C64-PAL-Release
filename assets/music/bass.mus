@@ -1,0 +1,7 @@
+instr gbass wave=pulse ad=0,7 sr=8,2 pw=70 pwstep=2 filter=route
+
+song bass speed=7 res=9 filter=const:20 gspeed=10,7,4
+
+track 3 range=e1..e3
+bar g1 : @gbass a1:1 r:1 a1:1 r:1 a2:1 r:1 a1:1 r:1 a1:1 r:1 c2:1 r:1 e2:1 r:1 g1:1 r:1
+order: | g1

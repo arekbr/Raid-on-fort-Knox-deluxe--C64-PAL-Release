@@ -1,0 +1,79 @@
+instr lead  wave=pulse ad=1,8 sr=10,6 pw=96 pwstep=3 vib=1 vibdelay=14
+instr lead2 wave=pulse ad=1,8 sr=10,6 pw=80 pwstep=-2 vib=2 vibdelay=10
+instr bass  wave=pulse ad=0,5 sr=7,3 pw=60 pwstep=1 filter=owner:90,6
+instr arp   wave=pulse ad=0,4 sr=7,4 pw=44 pwstep=2
+instr kick  wave=tri ad=0,3 sr=0,3 sweep=-260,6 gate=2 note=c3
+instr snare wave=noise ad=0,4 sr=0,4 gate=1 note=e5
+instr hat   wave=noise ad=0,1 sr=0,1 gate=1 note=g6
+
+song title speed=6 res=7 filter=lfo
+
+track 1 range=c4..a6
+bar r16 : r:16  # Am, Am
+bar i4 : r:8 @lead e5:4 a5:4  # Am, Am
+bar a1 : @lead e5:4 c5:2 d5:2 e5:4 a5:4  # Am, Am
+bar a2 : @lead c5:2 b4:2 a4:4 d5:4 b4:2 g4:2  # Am, G
+bar a3 : @lead a5:4 g5:2 f5:2 c6:4 a5:2 f5:2  # F, F
+bar a4 : @lead b5:4 g#5:2 b5:2 e6:6 d6:2  # E7, E7
+bar a5 : @lead e5:4 c5:2 d5:2 e5:2 g5:2 a5:4  # Am, Am
+bar a6 : @lead d5:4 f5:2 a5:2 d6:4 c6:2 a5:2  # Dm, Dm
+bar a7 : @lead b4:4 d5:2 f5:2 b5:4 a5:2 g#5:2  # Bdim, Bdim
+bar a8 : @lead e5:4 g#5:2 b5:2 e6:6 r:2  # E7, E7
+bar c1 : @lead e5:3 f5:1 e5:2 c5:2 e5:4 a5:2 c6:2  # Am, Am
+bar c2 : @lead c5:2 b4:2 a4:2 c5:2 d5:2 g5:2 b5:2 d6:2  # Am, G
+bar c3 : @lead a5:3 g5:1 f5:2 a5:2 c6:4 a5:2 c6:2  # F, F
+bar c4 : @lead b5:4 g#5:2 b5:2 e6:4 d6:2 b5:2  # E7, E7
+bar c6 : @lead d5:4 f5:2 a5:2 d6:2 e6:2 f6:4  # Dm, Dm
+bar c7 : @lead b4:2 d5:2 f5:2 b5:2 b5:4 a5:2 g#5:2  # Bdim, Bdim
+bar c8 : @lead e5:4 g#5:2 b5:2 e6:4 d6:2 b5:2  # E7, E7
+bar b1 : @lead2 g5:4 eb5:2 g5:2 c6:6 bb5:2  # Cm, Cm
+bar b2 : @lead2 ab5:4 c6:2 eb6:2 c6:4 ab5:2 g5:2  # Ab, Ab
+bar b3 : @lead2 f5:4 ab5:2 c6:2 f6:4 eb6:2 c6:2  # Fm, Fm
+bar b4 : @lead2 d6:4 b5:2 g5:2 f5:4 g5:2 b5:2  # G7, G7
+bar b5 : @lead2 g5:4 eb5:2 g5:2 c6:4 d6:2 eb6:2  # Cm, Cm
+bar b6 : @lead2 ab5:4 c6:2 eb6:2 ab6:4 g6:2 eb6:2  # Ab, Ab
+bar b7 : @lead2 bb5:4 d6:2 f6:2 ab5:4 f5:2 d5:2  # Bb7, Bb7
+bar b8 : @lead2 b5:4 g#5:2 e5:2 d6:4 b5:2 g#5:2  # E7, E7
+order: r16 r16 r16 i4 | a1 a2 a3 a4 a5 a6 a7 a8 c1 c2 c3 c4 a5 c6 c7 c8 b1 b2 b3 b4 b5 b6 b7 b8 a1 a2 a3 a4 a5 a6 a7 a8
+
+track 2 range=e1..e3
+bar q0 : @bass a1:8 a1:4 e2:4
+bar q1 : @bass a1:4 c2:4 e2:4 g2:2 e2:2
+bar q2 : @bass a1:4 e2:4 g1:4 d2:2 b1:2
+bar q3 : @bass f1:4 a1:4 c2:4 e2:2 c2:2
+bar q4 : @bass e1:4 g#1:4 b1:4 d2:2 b1:2
+bar q5 : @bass a1:2 a2:2 a1:4 c2:2 e2:2 a1:4
+bar q6 : @bass d2:4 f2:4 a1:4 c2:2 d2:2
+bar q7 : @bass b1:4 d2:4 f2:4 d2:2 b1:2
+bar q8 : @bass e1:4 e2:2 e1:2 g#1:4 b1:2 g#1:2
+bar r1 : @bass c2:4 eb2:4 g2:4 eb2:2 c2:2
+bar r2 : @bass ab1:4 c2:4 eb2:4 c2:2 ab1:2
+bar r3 : @bass f1:4 ab1:4 c2:4 ab1:2 f1:2
+bar r4 : @bass g1:4 b1:4 d2:4 f2:2 d2:2
+bar r5 : @bass c2:2 c3:2 c2:4 eb2:2 g2:2 c2:4
+bar r6 : @bass ab1:4 eb2:4 ab1:4 c2:2 eb2:2
+bar r7 : @bass bb1:4 d2:4 f2:4 ab2:2 f2:2
+bar r8 : @bass e1:4 e2:2 e1:2 g#1:4 b1:2 d2:2
+order: q0 q0 q1 q5 | q1 q2 q3 q4 q5 q6 q7 q8 q1 q2 q3 q4 q5 q6 q7 q8 r1 r2 r3 r4 r5 r6 r7 r8 q1 q2 q3 q4 q5 q6 q7 q8
+
+track 3 range=a2..e6
+bar e1 : r:16
+bar e2 : @hat !hat:2 !hat:2 !hat:2 !hat:2 !hat:2 !hat:2 !hat:2 !hat:2
+bar t_AmAm : @kick !kick:1 @arp ^a3m:3 @snare !snare:1 @arp ^a3m:3 @kick !kick:1 @arp ^a3m:3 @snare !snare:1 @arp ^a3m:2 @hat !hat:1
+bar t_AmG : @kick !kick:1 @arp ^a3m:3 @snare !snare:1 @arp ^a3m:3 @kick !kick:1 @arp ^g3M:3 @snare !snare:1 @arp ^g3M:2 @hat !hat:1
+bar t_FF : @kick !kick:1 @arp ^f3M:3 @snare !snare:1 @arp ^f3M:3 @kick !kick:1 @arp ^f3M:3 @snare !snare:1 @arp ^f3M:2 @hat !hat:1
+bar t_E7 : @kick !kick:1 @arp ^e37:3 @snare !snare:1 @arp ^e37:3 @kick !kick:1 @arp ^e37:3 @snare !snare:1 @arp ^e37:2 @hat !hat:1
+bar t_DmDm : @kick !kick:1 @arp ^d3m:3 @snare !snare:1 @arp ^d3m:3 @kick !kick:1 @arp ^d3m:3 @snare !snare:1 @arp ^d3m:2 @hat !hat:1
+bar t_Bd : @kick !kick:1 @arp ^b2d:3 @snare !snare:1 @arp ^b2d:3 @kick !kick:1 @arp ^b2d:3 @snare !snare:1 @arp ^b2d:2 @hat !hat:1
+bar u_AmAm : @kick !kick:1 @arp ^a3m:2 @hat !hat:1 @snare !snare:1 @arp ^a3m:3 @kick !kick:1 @arp ^a3m:1 @kick !kick:1 @arp ^a3m:1 @snare !snare:1 @arp ^a3m:1 @hat !hat:1 !hat:1
+bar u_AmG : @kick !kick:1 @arp ^a3m:2 @hat !hat:1 @snare !snare:1 @arp ^a3m:3 @kick !kick:1 @arp ^g3M:1 @kick !kick:1 @arp ^g3M:1 @snare !snare:1 @arp ^g3M:1 @hat !hat:1 !hat:1
+bar u_FF : @kick !kick:1 @arp ^f3M:2 @hat !hat:1 @snare !snare:1 @arp ^f3M:3 @kick !kick:1 @arp ^f3M:1 @kick !kick:1 @arp ^f3M:1 @snare !snare:1 @arp ^f3M:1 @hat !hat:1 !hat:1
+bar u_E7 : @kick !kick:1 @arp ^e37:2 @hat !hat:1 @snare !snare:1 @arp ^e37:3 @kick !kick:1 @arp ^e37:1 @kick !kick:1 @arp ^e37:1 @snare !snare:1 @arp ^e37:1 @hat !hat:1 !hat:1
+bar u_DmDm : @kick !kick:1 @arp ^d3m:2 @hat !hat:1 @snare !snare:1 @arp ^d3m:3 @kick !kick:1 @arp ^d3m:1 @kick !kick:1 @arp ^d3m:1 @snare !snare:1 @arp ^d3m:1 @hat !hat:1 !hat:1
+bar u_Bd : @kick !kick:1 @arp ^b2d:2 @hat !hat:1 @snare !snare:1 @arp ^b2d:3 @kick !kick:1 @arp ^b2d:1 @kick !kick:1 @arp ^b2d:1 @snare !snare:1 @arp ^b2d:1 @hat !hat:1 !hat:1
+bar t_CmCm : @kick !kick:1 @arp ^c3m:3 @snare !snare:1 @arp ^c3m:3 @kick !kick:1 @arp ^c3m:3 @snare !snare:1 @arp ^c3m:2 @hat !hat:1
+bar t_AbAb : @kick !kick:1 @arp ^ab3M:3 @snare !snare:1 @arp ^ab3M:3 @kick !kick:1 @arp ^ab3M:3 @snare !snare:1 @arp ^ab3M:2 @hat !hat:1
+bar t_FmFm : @kick !kick:1 @arp ^f3m:3 @snare !snare:1 @arp ^f3m:3 @kick !kick:1 @arp ^f3m:3 @snare !snare:1 @arp ^f3m:2 @hat !hat:1
+bar t_G7 : @kick !kick:1 @arp ^g37:3 @snare !snare:1 @arp ^g37:3 @kick !kick:1 @arp ^g37:3 @snare !snare:1 @arp ^g37:2 @hat !hat:1
+bar t_Bb7 : @kick !kick:1 @arp ^bb27:3 @snare !snare:1 @arp ^bb27:3 @kick !kick:1 @arp ^bb27:3 @snare !snare:1 @arp ^bb27:2 @hat !hat:1
+order: e1 e2 t_AmAm t_AmAm | t_AmAm t_AmG t_FF t_E7 t_AmAm t_DmDm t_Bd t_E7 u_AmAm u_AmG u_FF u_E7 u_AmAm u_DmDm u_Bd u_E7 t_CmCm t_AbAb t_FmFm t_G7 t_CmCm t_AbAb t_Bb7 t_E7 t_AmAm t_AmG t_FF t_E7 t_AmAm t_DmDm t_Bd t_E7

@@ -1,0 +1,148 @@
+instr stp  wave=tri ad=4,3 sr=0,4 sweep=-60,3 gate=1 note=a2
+instr stp2 wave=tri ad=4,3 sr=0,4 sweep=-50,3 gate=1 note=f#2
+
+song step speed=3 rows=1
+
+track 1 range=c2..a6
+bar s1 : !stp:1
+order: s1
+
+song step2 speed=3 rows=1
+
+track 1 range=c2..a6
+bar s2 : !stp2:1
+order: s2
+
+instr pa1  wave=pulse ad=5,2 sr=0,3 pw=64 gate=1
+instr pa2  wave=pulse ad=4,2 sr=0,3 pw=72 gate=1
+instr pa3  wave=pulse ad=3,2 sr=0,3 pw=80 gate=1
+instr pa4  wave=pulse ad=2,2 sr=0,3 pw=88 gate=1
+instr ding wave=tri   ad=0,9 sr=0,9 gate=2
+
+song pickup speed=2 rows=12
+
+track 1 range=c3..a6
+bar p1 : @pa1 a4:1 c5:1 @pa2 e5:1 a5:1 @pa3 c6:1 @pa4 e6:1 @ding a6:6
+order: p1
+
+instr bell wave=tri+ring ad=0,9 sr=0,9 gate=3
+instr mod  wave=none ad=0,0 sr=15,0
+
+song deposit speed=3 rows=10
+
+track 1 range=c3..a6
+bar d1 : @bell e5:3 a5:7
+order: d1
+
+track 3 range=c3..e6
+bar d3 : @mod a#5:3 d#6:7
+order: d3
+
+instr dn1 wave=noise ad=0,0 sr=13,7 sweep=-200,96 filter=owner:176,1
+instr dn2 wave=noise ad=0,0 sr=6,8 sweep=-8,100 filter=route
+instr dt  wave=pulse ad=0,0 sr=9,8 pw=128 sweep=-18,150
+
+song death speed=6 rows=26 res=8
+
+track 1 range=c2..e6
+bar x1 : @dn1 e6:16 @dn2 c3:10
+order: x1
+
+track 3 range=c2..e6
+bar x3 : @dt a3:26
+order: x3
+
+instr fan wave=pulse ad=0,5 sr=9,5 pw=96 pwstep=3 gate=0
+instr fhr wave=pulse ad=0,4 sr=6,4 pw=44 pwstep=2
+
+song bonus speed=3 rows=24
+
+track 1 range=c4..a6
+bar f1 : @fan c5:2 e5:2 g5:2 c6:2 e6:2 g6:2 c6:2 e6:2 g6:8
+order: f1
+
+track 3 range=a2..e6
+bar f3 : @fhr ^c3M:8 ^f3M:4 ^g3M:4 ^c3M:8
+order: f3
+
+instr sad wave=pulse ad=1,8 sr=10,8 pw=112 vib=1 vibdelay=8
+instr drn wave=pulse ad=0,6 sr=7,8 pw=96 pwstep=1
+
+song over speed=4 rows=30
+
+track 1 range=c4..a6
+bar o1 : @sad e6:3 d6:3 c6:3 b5:3 a5:3 f5:3 e5:4 a4:8
+order: o1
+
+track 3 range=a2..e6
+bar o3 : @drn a2:30
+order: o3
+
+instr jl wave=pulse ad=1,6 sr=10,6 pw=96 pwstep=2 vib=1 vibdelay=6
+instr jb wave=pulse ad=0,5 sr=8,3 pw=60 pwstep=1
+instr ja wave=pulse ad=0,4 sr=7,4 pw=44 pwstep=2
+instr jk wave=tri ad=0,3 sr=0,3 sweep=-260,6 gate=2 note=c3
+instr js wave=noise ad=0,4 sr=0,4 gate=1 note=e5
+
+song intro speed=4 res=7 filter=const:56
+
+track 1 range=c4..a6
+bar w1 : @jl e5:2 a5:2 c6:2 e6:2 c6:2 a5:2 e5:2 a5:2  # Am, Am
+bar w2 : @jl b5:2 g#5:2 e5:2 g#5:2 b5:4 e6:4  # E7, E7
+order: w1 w2
+
+track 2 range=e1..e3
+bar wb1 : @jb a1:2 a1:2 a2:2 a1:2 a1:2 a2:2 a1:2 e2:2
+bar wb2 : @jb e1:2 e1:2 e2:2 e1:2 e1:2 e2:2 g#1:2 b1:2
+order: wb1 wb2
+
+track 3 range=a2..e6
+bar wa1 : @ja ^a3m:16
+bar wa2 : @ja ^e37:12 @js !js:2 !js:2
+order: wa1 wa2
+
+song clear speed=4 res=5 filter=const:72
+
+track 1 range=c4..a6
+bar m1 : @jl c5:2 e5:2 g5:2 c6:2 e6:4 d6:2 c6:2  # C, C
+bar m2 : @jl a5:4 f5:2 a5:2 g5:4 b5:2 d6:2  # F, G
+bar m3 : @jl c6:4 a5:2 c6:2 a5:4 c6:2 f6:2  # Am, F
+bar m4 : @jl d6:4 b5:2 g5:2 c6:6 e6:2  # G7, C
+order: m1 m2 m3 m4
+
+track 2 range=e1..e3
+bar mb1 : @jb c2:4 g2:4 c2:4 e2:4
+bar mb2 : @jb f1:4 c2:4 g1:4 d2:4
+bar mb3 : @jb a1:4 e2:4 f1:4 c2:4
+bar mb4 : @jb g1:4 d2:4 c2:8
+order: mb1 mb2 mb3 mb4
+
+track 3 range=a2..e6
+bar ma1 : @ja ^c3M:16
+bar ma2 : @ja ^f3M:8 ^g3M:8
+bar ma3 : @ja ^a3m:8 ^f3M:8
+bar ma4 : @ja ^g37:8 ^c3M:8
+order: ma1 ma2 ma3 ma4
+
+song game_over speed=5 res=6 filter=const:40
+
+track 1 range=c4..a6
+bar k1 : @jl e6:4 d6:2 c6:2 a5:4 g5:2 e5:2  # Am, Am
+bar k2 : @jl d6:4 c6:2 a5:2 f5:4 e5:2 d5:2  # Dm, Dm
+bar k3 : @jl e5:4 d5:2 b4:2 g#4:4 b4:2 e5:2  # E7, E7
+bar k4 : @jl a4:8 e4:8  # Am, Am
+order: k1 k2 k3 k4
+
+track 2 range=e1..e3
+bar kb1 : @jb a2:8 e2:8
+bar kb2 : @jb d2:8 a1:8
+bar kb3 : @jb e2:8 e1:8
+bar kb4 : @jb a1:16
+order: kb1 kb2 kb3 kb4
+
+track 3 range=a2..e6
+bar ka1 : @ja ^a3m:16
+bar ka2 : @ja ^d3m:16
+bar ka3 : @ja ^e37:16
+bar ka4 : @ja ^a3m:16
+order: ka1 ka2 ka3 ka4

@@ -1,0 +1,80 @@
+RAID ON FORT KNOX DELUXE
+Commodore 64  /  PAL  /  One player
+====================================
+
+GET STARTED
+
+Mount raid-on-fort-knox-deluxe.d64 in drive 8. In VICE, choose a PAL C64
+and enable true drive emulation. Keep the top and bottom borders visible
+so you can see your score, lives and timer.
+
+Type these two commands, pressing RETURN after each one.
+
+    LOAD"*",8,1
+    RUN
+
+Press SPACE on the title screen to pick a starting level from 1 to 4.
+Press FIRE on a joystick in port 2 or press F1 to start. You can also
+start a game during the demonstration.
+
+If you see NO GAME, check that GAME is on the disk. BAD PRG means the
+game data failed its checksum. Mount a fresh copy of the complete disk
+and try again.
+
+THE RAID
+
+Enter through the shaft at the top right. Head left to one of the three
+vaults. Walk into the gold to take a single bar. Return to the shaft
+and push up to bank it. You keep moving until you hit a wall. Steer at
+the junctions.
+
+The guards speed up while you carry gold. The time left on the bottom
+strip becomes your score for the delivery. If time runs out, the guards
+reach full speed. You can still bank the bar for zero points.
+
+If a guard catches you, you lose a life. The bar you were carrying
+goes back into its vault. You keep your points.
+
+Empty all three vaults for a bonus of 100 points per guard. Each new
+round adds a guard and one bar per vault, up to seven of each. The four
+mazes repeat. In a vault with seven bars, the last bar is hidden
+behind the others until only two remain.
+
+You start with three lives. Reaching 1,000 points earns one extra life
+per game. The icons count all remaining lives, including the current
+one. LEVEL shows your starting difficulty. GUARDS shows the current
+patrol size.
+
+CONTROLS
+
+    Joystick port 2     Move and use FIRE to start
+    P                   Up
+    L                   Left
+    Semicolon           Right
+    Period              Down
+    M                   Switch between bass and high siren
+    SPACE               Choose starting level
+    F1                  Start
+    C                   Show credits from the title screen
+                        Hold C to keep them on screen
+
+HIGH SCORES
+
+Type three letters or use up and down to choose a letter. FIRE, F1 or
+RETURN accepts the current letter. Left or DEL goes back one place.
+After 20 seconds the game accepts the displayed initials. The five best
+scores stay in memory until you reset or reload.
+
+CREDITS
+
+Original VIC-20 game developed by John Moynihan.
+Original game (C) Commodore 1982.
+
+Loader by Krill (Gunnar Ruthenberg). See LOADER.txt for the license.
+
+Built with Oscar64 by drmortalwombat and contributors.
+See GPL-3.0.txt for the license supplied with Oscar64.
+
+The bootstrap uses ca65 and ld65 from cc65. Exomizer by Magnus Lind
+packs the programs. VICE provides c1541 to build the disk and x64sc
+to test it.
